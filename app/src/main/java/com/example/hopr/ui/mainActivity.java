@@ -1,9 +1,9 @@
-package com.example.myfirstapp.ui;
+package com.example.hopr.ui;
 
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 
-import com.example.myfirstapp.R;
+import com.example.hopr.R;
 
 public class mainActivity extends AppCompatActivity {
 
