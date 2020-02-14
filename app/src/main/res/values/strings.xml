@@ -1,7 +1,9 @@
 <resources>
-    <string name="app_name">My First App</string>
-    <string name="title_activity_main">MainActivity</string>
+    <string name="app_name">Hopr</string>
+    <string name="title_activity_main">mainActivity</string>
     <string name="title_home">Home</string>
-    <string name="title_dashboard">Dashboard</string>
-    <string name="title_notifications">Notifications</string>
+    <string name="title_chat">Chat</string>
+    <string name="title_req">Request</string>
+    <string name="title_set">Settings</string>
+
 </resources>

@@ -1,8 +1,10 @@
-package com.example.myfirstapp;
+package com.example.myfirstapp.ui;
 import android.content.Intent;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
-import com.example.myfirstapp.ui.MainActivity;
+
+import com.example.myfirstapp.R;
+
 public class splashScreen extends AppCompatActivity
 {
     Thread bg= new Thread()
@@ -12,7 +14,7 @@ public class splashScreen extends AppCompatActivity
             try
             {
                 Thread.sleep(4000);
-                Intent obj = new Intent(splashScreen.this, MainActivity.class);
+                Intent obj = new Intent(splashScreen.this, mainActivity.class);
                 startActivity(obj);
                 finish();
             }
