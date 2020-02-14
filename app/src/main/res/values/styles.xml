@@ -7,13 +7,9 @@
         <!-- Customize your theme here. -->
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorWhite">@color/colorWhite</item>
-        <item name="colorActivityBar">@color/colorActivityBar</item>
-        <item name="colorBlack">@color/colorBlack</item>
-        <item name="chatDarkYellow">@color/chatDarkYellow</item>
-        <item name="chatGrey">@color/chatGrey</item>
+        <item name="colorPrimary">@color/colorBody</item>
+        <item name="colorPrimaryDark">@color/colorActionBar</item>
+        <item name="colorAccent">@color/colorYellow</item>
     </style>
 
 </resources>

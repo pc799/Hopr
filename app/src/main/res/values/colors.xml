@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#FFFF51</color>
+    <color name="colorYellow">#FFFF51</color>
     <color name="colorWhite">#FFF</color>
-    <color name="colorPrimaryDark">#303030</color>
-    <color name="colorActivityBar">#212121</color>
+    <color name="colorActionBar">#212121</color>
+    <color name="colorBody">#303030</color>
     <color name="colorBlack">#000000</color>
     <color name="chatDarkYellow">#B6A100</color>
     <color name="chatGrey">#424242</color>
