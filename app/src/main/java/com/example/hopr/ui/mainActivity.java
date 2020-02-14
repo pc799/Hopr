@@ -11,9 +11,7 @@ import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
 import java.util.ArrayList;
 import java.util.List;
-import com.example.hopr.ui.Fragments.OneFragment;
-import com.example.hopr.ui.Fragments.ThreeFragment;
-import com.example.hopr.ui.Fragments.TwoFragment;
+import com.example.hopr.ui.Fragments.*;
 import com.example.hopr.R;
 
 public class mainActivity extends AppCompatActivity implements TabLayout.OnTabSelectedListener {
@@ -32,7 +30,6 @@ public class mainActivity extends AppCompatActivity implements TabLayout.OnTabSe
         setContentView(R.layout.activity_main);
         toolbar = (Toolbar) findViewById(R.id.toolbar);
         if (toolbar != null) {
-            toolbar.setTitle(R.string.app_name);
             setSupportActionBar(toolbar);
         }
         getSupportActionBar().setDisplayHomeAsUpEnabled(false);
@@ -42,7 +39,7 @@ public class mainActivity extends AppCompatActivity implements TabLayout.OnTabSe
         tabLayout = (TabLayout) findViewById(R.id.tabs);
         tabLayout.setupWithViewPager(viewPager);
         tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);
-        tabLayout.setOnTabSelectedListener(this);
+        tabLayout.addOnTabSelectedListener(this);
         setupTabIcons();
     }
 
@@ -114,7 +111,6 @@ public class mainActivity extends AppCompatActivity implements TabLayout.OnTabSe
             mFragmentList.add(fragment);
             mFragmentTitleList.add(title);
         }
-
         @Override
         public CharSequence getPageTitle(int position) {
             return null;
