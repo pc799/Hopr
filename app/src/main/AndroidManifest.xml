@@ -8,7 +8,11 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".ui.settingsActivity"></activity>
+        <activity android:name=".ui.pbActivity"></activity>
+        <activity android:name=".ui.resourceActivity" />
+        <activity android:name=".ui.rescueActivity" />
+        <activity android:name=".ui.weatherActivity" />
+        <activity android:name=".ui.settingsActivity" />
         <activity android:name=".ui.mainActivity" />
         <activity android:name=".ui.splashScreen">
             <intent-filter>
