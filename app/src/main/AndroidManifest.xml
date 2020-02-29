@@ -4,13 +4,17 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/hoprlogo"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name="com.example.hopr.ui.mainActivity"></activity>
-        <activity android:name="com.example.hopr.ui.splashScreen">
+        <activity android:name=".ui.pbActivity"></activity>
+        <activity android:name=".ui.resourceActivity" />
+        <activity android:name=".ui.rescueActivity" />
+        <activity android:name=".ui.weatherActivity" />
+        <activity android:name=".ui.settingsActivity" />
+        <activity android:name=".ui.mainActivity" />
+        <activity android:name=".ui.splashScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
