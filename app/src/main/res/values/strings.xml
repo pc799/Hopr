@@ -1,9 +1,12 @@
 <resources>
     <string name="app_name">Hopr</string>
     <string name="title_activity_main">mainActivity</string>
-    <string name="title_home">Home</string>
-    <string name="title_chat">Chat</string>
-    <string name="title_req">Request</string>
-    <string name="title_set">Settings</string>
+    <string name="weather">"Weather"</string>
+    <string name="rescue">"Rescue Request"</string>
+    <string name="resource">"Resource Request"</string>
+    <string name="pb">"Public Broadcast"</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

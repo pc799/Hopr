@@ -7,4 +7,17 @@
     <item name="android:windowSharedElementEnterTransition">@android:transition/move</item>
     <item name="android:windowSharedElementExitTransition">@android:transition/move</item>
     </style>
+
+    <style name="AppTheme.Base" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="colorPrimary">@color/colorBody</item>
+        <item name="colorPrimaryDark">@color/colorActionBar</item>
+        <item name="colorAccent">@color/colorYellow</item>
+        <item name="android:statusBarColor">@color/colorBlack</item>
+    </style>
+
+
+
 </resources>
