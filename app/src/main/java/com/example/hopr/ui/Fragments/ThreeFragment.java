@@ -46,8 +46,8 @@ public class ThreeFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-       weatherButton = weatherButton.findViewById(R.id.weatherButton);
-        weatherButton.setOnClickListener(new View.OnClickListener() {
+        weatherButton = getActivity().findViewById(R.id.weatherButton);
+        /*weatherButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 openweatherActivity();
@@ -73,7 +73,7 @@ public class ThreeFragment extends Fragment {
             public void onClick(View v) {
                 openpbActivity();
             }
-        });
+        });*/
         return inflater.inflate(R.layout.fragment_three, container, false);
     }
 }

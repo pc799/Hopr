@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: com.j256.simplemagic:simplemagic:1.12@jar">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.j256.simplemagic/simplemagic/1.12/bcca47c1b5f6bc4d906f107f2359cc3459f5cbbe/simplemagic-1.12.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.j256.simplemagic/simplemagic/1.12/e035211b93498a95e2ae897a13a46b9799b316f3/simplemagic-1.12-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
