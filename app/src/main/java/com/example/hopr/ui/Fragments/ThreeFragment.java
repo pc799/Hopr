@@ -46,34 +46,35 @@ public class ThreeFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-       weatherButton = weatherButton.findViewById(R.id.weatherButton);
+        View view = inflater.inflate(R.layout.fragment_three, container, false);
+        weatherButton = view.findViewById(R.id.weatherButton);
         weatherButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 openweatherActivity();
             }
         });
-        rescueButton = rescueButton.findViewById(R.id.rescueButton);
+        rescueButton = view.findViewById(R.id.rescueButton);
         rescueButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 openrescueActivity();
             }
         });
-        resourceButton = resourceButton.findViewById(R.id.resourceButton);
+        resourceButton = view.findViewById(R.id.resourceButton);
         resourceButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 openresourceActivity();
             }
         });
-        pbButton = pbButton.findViewById(R.id.pbButton);
+        pbButton = view.findViewById(R.id.pbButton);
         pbButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 openpbActivity();
             }
         });
-        return inflater.inflate(R.layout.fragment_three, container, false);
+        return view;
     }
 }
