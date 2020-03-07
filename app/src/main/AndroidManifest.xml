@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.example.hopr">
+
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+
     <application
         android:allowBackup="true"
         android:icon="@drawable/hoprlogo"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".ui.pbActivity"></activity>
+        <activity android:name=".ui.contacts"/>
+        <activity android:name=".ui.pbActivity" />
         <activity android:name=".ui.resourceActivity" />
         <activity android:name=".ui.rescueActivity" />
         <activity android:name=".ui.weatherActivity" />
@@ -20,7 +26,6 @@
         <activity android:name=".ui.splashScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -29,4 +34,5 @@
             android:name="com.bridgefy.sdk.API_KEY"
             android:value="be81ac8d-1bc4-434c-a8db-7e63da52a07e" />
     </application>
+
 </manifest>
