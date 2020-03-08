@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "1093906071596",
+    "firebase_url": "https://apphopr.firebaseio.com",
+    "project_id": "apphopr",
+    "storage_bucket": "apphopr.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1093906071596:android:3f055b287393b234e61189",
+        "android_client_info": {
+          "package_name": "com.example.hopr"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1093906071596-kmhdbl1k4ssrs1kq9pe3a6t2e6v1g811.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3xS3aT4cn4xcznnp-Qo8L-aOeG0vGOsk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1093906071596-kmhdbl1k4ssrs1kq9pe3a6t2e6v1g811.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: com.bridgefy:android-sdk:1.1.24@aar">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/b429eb9445b916bfcb25fc473a024f3b/android-sdk-1.1.24/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/b429eb9445b916bfcb25fc473a024f3b/android-sdk-1.1.24/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/0001e2ad26ec2f3115a9e20d52ba2c6e/android-sdk-1.1.24/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/0001e2ad26ec2f3115a9e20d52ba2c6e/android-sdk-1.1.24/res" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />
