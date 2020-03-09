@@ -16,7 +16,8 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".ui.contacts"/>
+        <activity android:name=".ui.authActivity" />
+        <activity android:name=".ui.contacts" />
         <activity android:name=".ui.pbActivity" />
         <activity android:name=".ui.resourceActivity" />
         <activity android:name=".ui.rescueActivity" />
@@ -26,6 +27,7 @@
         <activity android:name=".ui.splashScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

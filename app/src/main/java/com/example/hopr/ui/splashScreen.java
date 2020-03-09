@@ -19,7 +19,7 @@ public class splashScreen extends AppCompatActivity
             try
             {
                 Thread.sleep(2500);
-                Intent obj = new Intent(splashScreen.this, mainActivity.class);
+                Intent obj = new Intent(splashScreen.this, authActivity.class);
                 startActivity(obj);
                 finish();
             }
