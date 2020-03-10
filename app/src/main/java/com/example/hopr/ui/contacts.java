@@ -23,12 +23,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.telephony.PhoneNumberUtils;
 import android.telephony.TelephonyManager;
+import android.util.Log;
 import android.widget.LinearLayout;
 
 import java.util.ArrayList;
 
 public class contacts extends AppCompatActivity {
 
+    private static final String TAG = "contactsActivity";
     private RecyclerView userList;
     private RecyclerView.Adapter userAdapter;
     private RecyclerView.LayoutManager userListLayoutManager;
@@ -99,7 +101,8 @@ public class contacts extends AppCompatActivity {
         TelephonyManager telephonyManager = (TelephonyManager) getApplicationContext().getSystemService(getApplicationContext().TELEPHONY_SERVICE);
         if(telephonyManager.getNetworkCountryIso() != null)
             if(!telephonyManager.getNetworkCountryIso().equals(""))
-                iso = telephonyManager.getNetworkCountryIso();
+                iso = telephonyManager.getNetworkCountryIso().toUpperCase();
+        Log.d(TAG, "getCountryISO: " + "+" + PhoneNumberUtil.getInstance().getCountryCodeForRegion(iso));
         return "+" + PhoneNumberUtil.getInstance().getCountryCodeForRegion(iso);
     }
 

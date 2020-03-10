@@ -33,6 +33,7 @@ import com.bridgefy.sdk.logging.Log;
 import com.example.hopr.ui.Fragments.*;
 import com.example.hopr.R;
 import com.example.hopr.ui.entities.Peer;
+import com.google.firebase.database.FirebaseDatabase;
 
 public class mainActivity extends AppCompatActivity implements TabLayout.OnTabSelectedListener {
     private String TAG = "mainActivity";
@@ -142,6 +143,8 @@ public class mainActivity extends AppCompatActivity implements TabLayout.OnTabSe
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        FirebaseDatabase.getInstance().setPersistenceEnabled(true);
+
         toolbar = (Toolbar) findViewById(R.id.toolbar);
         if (toolbar != null) {
             setSupportActionBar(toolbar);
