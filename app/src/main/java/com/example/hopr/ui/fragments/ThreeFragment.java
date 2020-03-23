@@ -1,4 +1,4 @@
-package com.example.hopr.ui.Fragments;
+package com.example.hopr.ui.fragments;
 
 import android.content.Intent;
 import android.os.Bundle;

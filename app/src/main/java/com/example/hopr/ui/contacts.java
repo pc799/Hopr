@@ -4,8 +4,9 @@ import android.database.Cursor;
 import android.os.Bundle;
 
 import com.example.hopr.R;
-import com.example.hopr.ui.adapter.UserAdapter;
+import com.example.hopr.ui.adapters.UserAdapter;
 import com.example.hopr.ui.entities.User;
+import com.example.hopr.ui.repositories.UserRepository;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -21,12 +22,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.telephony.PhoneNumberUtils;
 import android.telephony.TelephonyManager;
 import android.util.Log;
-import android.widget.LinearLayout;
 
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public class contacts extends AppCompatActivity {
 
@@ -68,6 +70,18 @@ public class contacts extends AppCompatActivity {
     }
 
     private void getUserDetails(User user) {
+        UserRepository userRepository = new UserRepository(getApplication());
+        /*List<User> current = null;
+        try {
+            current = userRepository.display();
+        } catch (ExecutionException | InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        for (Iterator<User> it = current.iterator(); it.hasNext(); ) {
+            User i = it.next();
+            Log.d(TAG, "getUserDetails: " + i.getPhone());
+        }*/
         DatabaseReference userDB = FirebaseDatabase.getInstance().getReference().child("user");
         Query query = userDB.orderByChild("phone").equalTo(user.getPhone());
         query.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -80,9 +94,17 @@ public class contacts extends AppCompatActivity {
                             phone = childSnapshot.child("phone").getValue().toString();
                         if(childSnapshot.child("name").getValue() != null)
                             name = childSnapshot.child("name").getValue().toString();
-
+                        
                         User contact = new User(name, phone);
+                        if (name.equals(phone)) {
+                            for (User iterator : contactList) {
+                                if (iterator.getPhone().equals(contact.getPhone())) {
+                                    contact.setName(iterator.getName());
+                                }
+                            }
+                        }
                         users.add(contact);
+                        userRepository.insert(contact);
                         userAdapter.notifyDataSetChanged();
                         return;
                     }
@@ -102,7 +124,6 @@ public class contacts extends AppCompatActivity {
         if(telephonyManager.getNetworkCountryIso() != null)
             if(!telephonyManager.getNetworkCountryIso().equals(""))
                 iso = telephonyManager.getNetworkCountryIso().toUpperCase();
-        Log.d(TAG, "getCountryISO: " + "+" + PhoneNumberUtil.getInstance().getCountryCodeForRegion(iso));
         return "+" + PhoneNumberUtil.getInstance().getCountryCodeForRegion(iso);
     }
 

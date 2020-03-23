@@ -1,4 +1,4 @@
-package com.example.hopr.ui.entities;
+package com.example.hopr.ui.models;
 import com.google.gson.Gson;
 
 public class Message {

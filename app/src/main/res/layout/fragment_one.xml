@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.example.hopr.ui.Fragments.OneFragment"
+    tools:context="com.example.hopr.ui.fragments.OneFragment"
     android:background="@color/colorBody">
 
 <androidx.recyclerview.widget.RecyclerView

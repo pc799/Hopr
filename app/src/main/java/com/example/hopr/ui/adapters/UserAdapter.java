@@ -1,10 +1,11 @@
-package com.example.hopr.ui.adapter;
+package com.example.hopr.ui.adapters;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.example.hopr.R;
@@ -36,6 +37,13 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserListViewHo
     public void onBindViewHolder(@NonNull UserListViewHolder userListViewHolder, int i) {
         userListViewHolder.name.setText(users.get(i).getName());
         userListViewHolder.phone.setText(users.get(i).getPhone());
+
+        userListViewHolder.listLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //set chat key
+            }
+        });
     }
 
     @Override
@@ -45,10 +53,12 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserListViewHo
 
     public class UserListViewHolder extends RecyclerView.ViewHolder {
         public TextView name, phone;
+        public LinearLayout listLayout;
         public UserListViewHolder(View view) {
             super(view);
             name = view.findViewById(R.id.name);
             phone = view.findViewById(R.id.phone);
+            listLayout = view.findViewById(R.id.listLayout);
         }
     }
 }
