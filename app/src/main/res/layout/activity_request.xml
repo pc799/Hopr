@@ -1,9 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorBody"
+    android:orientation="vertical"
     tools:context="com.example.hopr.ui.resourceActivity">
 
-</android.support.constraint.ConstraintLayout>
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimaryDark"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_scrollFlags="scroll|enterAlways"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <CheckBox
+        android:id="@+id/chkWater"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/activity_horizontal_margin"
+        android:background="@drawable/background"
+        android:paddingHorizontal="@dimen/chkbox_padding"
+        android:text="@string/water"
+        android:textColor="@color/colorWhite"
+        android:textStyle="normal|bold" />
+
+    <CheckBox
+        android:id="@+id/chkFood"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/activity_horizontal_margin"
+        android:background="@drawable/background"
+        android:paddingHorizontal="@dimen/chkbox_padding"
+        android:text="@string/food"
+        android:textColor="@color/colorWhite"
+        android:textStyle="normal|bold" />
+
+    <CheckBox
+        android:id="@+id/chkMed"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/activity_horizontal_margin"
+        android:background="@drawable/background"
+        android:paddingHorizontal="@dimen/chkbox_padding"
+        android:text="@string/med"
+        android:textColor="@color/colorWhite"
+        android:textStyle="normal|bold" />
+
+    <CheckBox
+        android:id="@+id/chkHygiene"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/activity_horizontal_margin"
+        android:background="@drawable/background"
+        android:paddingHorizontal="@dimen/chkbox_padding"
+        android:text="@string/hygiene"
+        android:textColor="@color/colorWhite"
+        android:textStyle="normal|bold" />
+
+    <CheckBox
+        android:id="@+id/chkCloth"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/activity_horizontal_margin"
+        android:background="@drawable/background"
+        android:paddingHorizontal="@dimen/chkbox_padding"
+        android:text="@string/cloth"
+        android:textColor="@color/colorWhite"
+        android:textStyle="normal|bold" />
+
+    <CheckBox
+        android:id="@+id/chkOther"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/activity_horizontal_margin"
+        android:background="@drawable/background"
+        android:paddingHorizontal="@dimen/chkbox_padding"
+        android:text="@string/other"
+        android:textColor="@color/colorWhite"
+        android:textStyle="normal|bold" />
+
+    <EditText
+        android:id="@+id/othertext"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/activity_horizontal_margin"
+        android:layout_marginRight="@dimen/activity_horizontal_margin"
+        android:hint="@string/mention"
+        android:alpha="0.8"
+        android:paddingTop="@dimen/activity_horizontal_margin"
+        android:paddingBottom="@dimen/activity_horizontal_margin"
+        android:textColor="@color/colorWhite"
+        android:textColorHint="@color/colorWhite"
+        android:inputType="text">
+        <requestFocus />
+    </EditText>
+
+    <EditText
+        android:id="@+id/textbox"
+        android:layout_width="match_parent"
+        android:alpha="0.8"
+        android:layout_height="wrap_content"
+        android:inputType="text"
+        android:layout_marginLeft="@dimen/activity_horizontal_margin"
+        android:layout_marginRight="@dimen/activity_horizontal_margin"
+        android:hint="@string/additional"
+        android:paddingTop="@dimen/activity_horizontal_margin"
+        android:paddingBottom="@dimen/activity_horizontal_margin"
+        android:textColor="@color/colorWhite"
+        android:textColorHint="@color/colorWhite">
+
+        <requestFocus />
+    </EditText>
+
+    <Button
+        android:id="@+id/request"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@color/colorYellow"
+        android:text="Request"/>
+
+    <ProgressBar
+        android:id="@+id/progbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:max="100" />
+</LinearLayout>

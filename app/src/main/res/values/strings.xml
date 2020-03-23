@@ -5,8 +5,33 @@
     <string name="rescue">"Rescue Request"</string>
     <string name="resource">"Resource Request"</string>
     <string name="pb">"Public Broadcast"</string>
+    <string name="water">Drinking Water</string>
+    <string name="food">Food</string>
+    <string name="med">Medication</string>
+    <string name="hygiene">Hygiene Products</string>
+    <string name="cloth">Clothing</string>
+    <string name="other">Other Items</string>
+    <string name="mention">Mention Here</string>
+    <string name="additional">Additional Description</string>
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="start">Got It</string>
+
+    <string name="slide_1_title">Nearby / Broadcast</string>
+    <string name="slide_1_desc">Turn on your Bluetooth antenna and chat privately with friends that are within 330 feet of you, or go to the Broadcast room and talk to any Hopr user close to you.</string>
+    <string name="slide_2_title">Mesh Chat</string>
+    <string name="slide_2_desc">"Chat with people more than 300 feet from you by connecting with others in the middle. Example: person 1 can talk to person 3 if person 2 is in the middle. &#xA; *Find a contact in your contacts list that you know is close. The people found in the middle don\'t have to be in your contacts list, nor will they have to perform any action."</string>
+    <string name="slide_3_title">Online</string>
+    <string name="slide_3_desc">Use your Internet connection to chat with your friends that also have a connection, anywhere in the world. You won\'t be able to see any contacts on your list unless you verify your number in Settings.</string>
+    <string name="almost_done">Almost Done!</string>
+    <string name="enter_your_phone_number">Enter your phone number for authentication.</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="username_txt">Set a username so that offline friends know who you are.</string>
+    <string name="username">Username</string>
+
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="submit">Submit</string>
 
 </resources>

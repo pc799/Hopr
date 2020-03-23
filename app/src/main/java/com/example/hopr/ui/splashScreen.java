@@ -1,10 +1,11 @@
 package com.example.hopr.ui;
 import android.content.Intent;
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.LinearLayout;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.hopr.R;
 
@@ -19,7 +20,7 @@ public class splashScreen extends AppCompatActivity
             try
             {
                 Thread.sleep(2500);
-                Intent obj = new Intent(splashScreen.this, mainActivity.class);
+                Intent obj = new Intent(splashScreen.this, introSlider.class);
                 startActivity(obj);
                 finish();
             }
