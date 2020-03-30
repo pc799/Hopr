@@ -1,6 +1,7 @@
 package com.example.hopr.ui.dao;
 
 import androidx.room.Dao;
+import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 
@@ -14,8 +15,8 @@ public interface UserDao {
     void insert(User user);
 
     @Query("SELECT * FROM user_table")
-    public List<User> display();
+    List<User> display();
 
-    @Query("SELECT * FROM user_table WHERE phone LIKE :phone")
-    public User equalTo(String phone);
+    @Query("SELECT COUNT(*) FROM user_table WHERE phone LIKE :phone")
+    int find(String phone);
 }

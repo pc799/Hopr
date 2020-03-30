@@ -104,7 +104,13 @@ public class contacts extends AppCompatActivity {
                             }
                         }
                         users.add(contact);
-                        userRepository.insert(contact);
+                        try {
+                            if(userRepository.find(phone) == 0) {
+                                userRepository.insert(contact);
+                            }
+                            } catch (ExecutionException | InterruptedException e) {
+                            e.printStackTrace();
+                        }
                         userAdapter.notifyDataSetChanged();
                         return;
                     }

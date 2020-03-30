@@ -30,6 +30,23 @@ public class UserRepository {
         return new DisplayAsyncTask(userDao).execute().get();
     }
 
+    public int find(String phone) throws ExecutionException, InterruptedException {
+        return new FindAsyncTask(userDao).execute(phone).get();
+    }
+
+    private static class FindAsyncTask extends AsyncTask<String, Void, Integer> {
+        private UserDao userDao;
+
+        private FindAsyncTask(UserDao userDao) {
+            this.userDao = userDao;
+        }
+
+        @Override
+        protected Integer doInBackground(String... phones) {
+            return userDao.find(phones[0]);
+        }
+    }
+
     private static class DisplayAsyncTask extends AsyncTask<Void, Void, List<User>> {
         private UserDao userDao;
 
@@ -53,7 +70,7 @@ public class UserRepository {
         @Override
         protected Void doInBackground(User... users) {
             userDao.insert(users[0]);
-            Log.d("ASYNC", "doInBackground: " + users[0].toString());
+            //Log.d("ASYNC", "doInBackground: " + users[0].toString());
             return null;
         }
     }
