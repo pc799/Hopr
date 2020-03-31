@@ -2,6 +2,10 @@ package com.example.hopr.ui.adapters;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import android.app.Application;
+import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,7 +13,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.example.hopr.R;
+import com.example.hopr.ui.entities.Chat;
 import com.example.hopr.ui.entities.User;
+import com.example.hopr.ui.repositories.ChatRepository;
 
 import java.util.ArrayList;
 
@@ -29,8 +35,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserListViewHo
         RecyclerView.LayoutParams layoutParams = new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         layoutView.setLayoutParams(layoutParams);
 
-        UserListViewHolder userListViewHolder = new UserListViewHolder(layoutView);
-        return userListViewHolder;
+        return new UserListViewHolder(layoutView);
     }
 
     @Override
@@ -38,11 +43,12 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserListViewHo
         userListViewHolder.name.setText(users.get(i).getName());
         userListViewHolder.phone.setText(users.get(i).getPhone());
 
-        userListViewHolder.listLayout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                //set chat key
-            }
+        userListViewHolder.listLayout.setOnClickListener(view -> {
+            //set chat key
+            ChatRepository chatRepository = new ChatRepository((Application) view.getContext().getApplicationContext());
+            //Log.d("USER ADAPTER", "onBindViewHolder: " + users.get(i).getId());
+            Chat chat = new Chat(users.get(i).getId());
+            chatRepository.create(chat);
         });
     }
 

@@ -22,8 +22,8 @@ public class UserRepository {
     }
 
     //API Methods to access database methods
-    public void insert(User user) {
-        new InsertAsyncTask(userDao).execute(user);
+    public long insert(User user) throws ExecutionException, InterruptedException {
+        return new InsertAsyncTask(userDao).execute(user).get();
     }
 
     public List<User> display() throws ExecutionException, InterruptedException {
@@ -34,6 +34,7 @@ public class UserRepository {
         return new FindAsyncTask(userDao).execute(phone).get();
     }
 
+    //Async Tasks
     private static class FindAsyncTask extends AsyncTask<String, Void, Integer> {
         private UserDao userDao;
 
@@ -60,7 +61,7 @@ public class UserRepository {
         }
     }
 
-    private static class InsertAsyncTask extends AsyncTask<User, Void, Void> {
+    private static class InsertAsyncTask extends AsyncTask<User, Void, Long> {
         private UserDao userDao;
 
         private InsertAsyncTask(UserDao userDao) {
@@ -68,10 +69,8 @@ public class UserRepository {
         }
 
         @Override
-        protected Void doInBackground(User... users) {
-            userDao.insert(users[0]);
-            //Log.d("ASYNC", "doInBackground: " + users[0].toString());
-            return null;
+        protected Long doInBackground(User... users) {
+            return userDao.insert(users[0]);
         }
     }
 }

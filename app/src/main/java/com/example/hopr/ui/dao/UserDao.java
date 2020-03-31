@@ -12,7 +12,7 @@ import java.util.List;
 @Dao
 public interface UserDao {
     @Insert
-    void insert(User user);
+    Long insert(User user);
 
     @Query("SELECT * FROM user_table")
     List<User> display();
