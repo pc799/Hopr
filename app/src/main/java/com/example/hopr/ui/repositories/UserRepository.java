@@ -22,12 +22,47 @@ public class UserRepository {
     }
 
     //API Methods to access database methods
-    public void insert(User user) {
-        new InsertAsyncTask(userDao).execute(user);
+    public long insert(User user) throws ExecutionException, InterruptedException {
+        return new InsertAsyncTask(userDao).execute(user).get();
     }
 
     public List<User> display() throws ExecutionException, InterruptedException {
         return new DisplayAsyncTask(userDao).execute().get();
+    }
+
+    public int find(String phone) throws ExecutionException, InterruptedException {
+        return new FindAsyncTask(userDao).execute(phone).get();
+    }
+
+    public long getId(String phone) throws ExecutionException, InterruptedException {
+        return new GetIdAsyncTask(userDao).execute(phone).get();
+    }
+
+    //Async Tasks
+    private static class GetIdAsyncTask extends AsyncTask<String, Void, Long> {
+        private UserDao userDao;
+
+        private GetIdAsyncTask(UserDao userDao) {
+            this.userDao = userDao;
+        }
+
+        @Override
+        protected Long doInBackground(String... phones) {
+            return userDao.getId(phones[0]);
+        }
+    }
+
+    private static class FindAsyncTask extends AsyncTask<String, Void, Integer> {
+        private UserDao userDao;
+
+        private FindAsyncTask(UserDao userDao) {
+            this.userDao = userDao;
+        }
+
+        @Override
+        protected Integer doInBackground(String... phones) {
+            return userDao.find(phones[0]);
+        }
     }
 
     private static class DisplayAsyncTask extends AsyncTask<Void, Void, List<User>> {
@@ -43,7 +78,7 @@ public class UserRepository {
         }
     }
 
-    private static class InsertAsyncTask extends AsyncTask<User, Void, Void> {
+    private static class InsertAsyncTask extends AsyncTask<User, Void, Long> {
         private UserDao userDao;
 
         private InsertAsyncTask(UserDao userDao) {
@@ -51,10 +86,8 @@ public class UserRepository {
         }
 
         @Override
-        protected Void doInBackground(User... users) {
-            userDao.insert(users[0]);
-            Log.d("ASYNC", "doInBackground: " + users[0].toString());
-            return null;
+        protected Long doInBackground(User... users) {
+            return userDao.insert(users[0]);
         }
     }
 }

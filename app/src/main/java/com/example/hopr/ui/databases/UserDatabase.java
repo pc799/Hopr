@@ -21,7 +21,7 @@ import com.google.firebase.database.ValueEventListener;
 
 import java.util.Objects;
 
-@Database(entities = {User.class}, version = 2)
+@Database(entities = {User.class}, version = 4)
 public abstract class UserDatabase extends RoomDatabase {
     private static UserDatabase instance;
 
