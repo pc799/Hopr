@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey;
 @Entity(tableName = "user_table")
 public class User {
     @PrimaryKey(autoGenerate = true)
-    private int id;
+    private long id;
 
     private String phone;
 
@@ -20,7 +20,7 @@ public class User {
     }
 
     //Getter
-    public int getId() {
+    public long getId() {
         return id;
     }
 
@@ -33,11 +33,13 @@ public class User {
     }
 
     //Setter
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 
     public void setName(String name) {
         this.name = name;
     }
+
+    public void setPhone(String phone) { this.phone = phone; }
 }
