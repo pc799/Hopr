@@ -71,17 +71,6 @@ public class contacts extends AppCompatActivity {
 
     private void getUserDetails(User user) {
         UserRepository userRepository = new UserRepository(getApplication());
-        /*List<User> current = null;
-        try {
-            current = userRepository.display();
-        } catch (ExecutionException | InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        for (Iterator<User> it = current.iterator(); it.hasNext(); ) {
-            User i = it.next();
-            Log.d(TAG, "getUserDetails: " + i.getPhone());
-        }*/
         DatabaseReference userDB = FirebaseDatabase.getInstance().getReference().child("user");
         Query query = userDB.orderByChild("phone").equalTo(user.getPhone());
         query.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -109,10 +98,22 @@ public class contacts extends AppCompatActivity {
                                 long id =  userRepository.insert(contact);
                                 contact.setId(id);
                             }
+                            else {
+                                long id = userRepository.getId(phone);
+                                contact.setId(id);
+                            }
                             } catch (ExecutionException | InterruptedException e) {
                             e.printStackTrace();
                         }
-                        users.add(contact);
+                        boolean contains = false;
+                        for (User i : users) {
+                            if (i.getId() == contact.getId()) {
+                                contains = true;
+                                break;
+                            }
+                        }
+                        if (!contains)
+                            users.add(contact);
                         userAdapter.notifyDataSetChanged();
                         return;
                     }

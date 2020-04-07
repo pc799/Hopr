@@ -19,4 +19,7 @@ public interface UserDao {
 
     @Query("SELECT COUNT(*) FROM user_table WHERE phone LIKE :phone")
     int find(String phone);
+
+    @Query("SELECT id FROM user_table WHERE phone LIKE :phone")
+    long getId(String phone);
 }

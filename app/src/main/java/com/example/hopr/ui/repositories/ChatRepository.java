@@ -3,18 +3,23 @@ package com.example.hopr.ui.repositories;
 import android.app.Application;
 import android.os.AsyncTask;
 
+import androidx.lifecycle.LiveData;
+
 import com.example.hopr.ui.dao.ChatDao;
 import com.example.hopr.ui.databases.ChatDatabase;
 import com.example.hopr.ui.entities.Chat;
 
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public class ChatRepository {
     private ChatDao chatDao;
+    private LiveData<List<Chat>> allChats;
 
     public ChatRepository(Application application) {
         ChatDatabase chatDatabase = ChatDatabase.getInstance(application);
         chatDao = chatDatabase.chatDao();
+        allChats = chatDao.display();
     }
 
     //API to access database methods
@@ -23,8 +28,24 @@ public class ChatRepository {
     public Chat get(long userId) throws ExecutionException, InterruptedException {
         return new GetAsyncTask(chatDao).execute(userId).get();
     }
+    public LiveData<List<Chat>> display() {
+        return allChats;
+    }
 
     //Async Tasks
+    /*private static class DisplayAsyncTask extends AsyncTask<Void, Void, LiveData<List<Chat>>> {
+        private ChatDao chatDao;
+
+        private DisplayAsyncTask(ChatDao chatDao) {
+            this.chatDao = chatDao;
+        }
+
+        @Override
+        protected LiveData<List<Chat>> doInBackground(Void... voids) {
+            return chatDao.display();
+        }
+    }*/
+
     private static class GetAsyncTask extends AsyncTask<Long, Void, Chat> {
         private ChatDao chatDao;
 

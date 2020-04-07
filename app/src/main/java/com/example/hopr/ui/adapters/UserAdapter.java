@@ -44,9 +44,8 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserListViewHo
         userListViewHolder.phone.setText(users.get(i).getPhone());
 
         userListViewHolder.listLayout.setOnClickListener(view -> {
-            //set chat key
+            //Create chat entry with a key
             ChatRepository chatRepository = new ChatRepository((Application) view.getContext().getApplicationContext());
-            //Log.d("USER ADAPTER", "onBindViewHolder: " + users.get(i).getId());
             Chat chat = new Chat(users.get(i).getId());
             chatRepository.create(chat);
         });
@@ -64,7 +63,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserListViewHo
             super(view);
             name = view.findViewById(R.id.name);
             phone = view.findViewById(R.id.phone);
-            listLayout = view.findViewById(R.id.listLayout);
+            listLayout = view.findViewById(R.id.UserListLayout);
         }
     }
 }

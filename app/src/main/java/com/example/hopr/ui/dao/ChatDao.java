@@ -1,11 +1,14 @@
 package com.example.hopr.ui.dao;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
 
 import com.example.hopr.ui.entities.Chat;
+
+import java.util.List;
 
 @Dao
 public interface ChatDao {
@@ -17,4 +20,7 @@ public interface ChatDao {
 
     @Update
     void update(Chat chat);
+
+    @Query("SELECT * FROM chat_table")
+    LiveData<List<Chat>> display();
 }

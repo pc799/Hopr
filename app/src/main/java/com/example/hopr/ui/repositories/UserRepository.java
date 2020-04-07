@@ -34,7 +34,24 @@ public class UserRepository {
         return new FindAsyncTask(userDao).execute(phone).get();
     }
 
+    public long getId(String phone) throws ExecutionException, InterruptedException {
+        return new GetIdAsyncTask(userDao).execute(phone).get();
+    }
+
     //Async Tasks
+    private static class GetIdAsyncTask extends AsyncTask<String, Void, Long> {
+        private UserDao userDao;
+
+        private GetIdAsyncTask(UserDao userDao) {
+            this.userDao = userDao;
+        }
+
+        @Override
+        protected Long doInBackground(String... phones) {
+            return userDao.getId(phones[0]);
+        }
+    }
+
     private static class FindAsyncTask extends AsyncTask<String, Void, Integer> {
         private UserDao userDao;
 

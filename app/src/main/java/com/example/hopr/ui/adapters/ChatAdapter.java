@@ -1,5 +1,6 @@
 package com.example.hopr.ui.adapters;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,16 +11,16 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.hopr.R;
-import com.example.hopr.ui.models.Chat;
+import com.example.hopr.ui.entities.Chat;
 
 import java.util.ArrayList;
 
 public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ChatListViewHolder> {
-    ArrayList<Chat> Chats;
+    ArrayList<Chat> chats;
 
     //constructor
-    public ChatAdapter(ArrayList<Chat> Chats) {
-        this.Chats = Chats;
+    public ChatAdapter(ArrayList<Chat> chats) {
+        this.chats = chats;
     }
 
     @NonNull
@@ -29,25 +30,20 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ChatListViewHo
         RecyclerView.LayoutParams layoutParams = new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         layoutView.setLayoutParams(layoutParams);
 
-        ChatAdapter.ChatListViewHolder ChatListViewHolder = new ChatAdapter.ChatListViewHolder(layoutView);
-        return ChatListViewHolder;
+        return new ChatListViewHolder(layoutView);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ChatAdapter.ChatListViewHolder ChatListViewHolder, int i) {
-        ChatListViewHolder.title.setText(Chats.get(i).getChatId());
-
-        ChatListViewHolder.listLayout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                //set chat key
-            }
+        ChatListViewHolder.title.setText(String.valueOf(chats.get(i).getId()));
+        ChatListViewHolder.listLayout.setOnClickListener(view -> {
+            //set chat key
         });
     }
 
     @Override
     public int getItemCount() {
-        return Chats.size();
+        return chats.size();
     }
 
     public class ChatListViewHolder extends RecyclerView.ViewHolder {
@@ -56,7 +52,7 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ChatListViewHo
         public ChatListViewHolder(View view) {
             super(view);
             title = view.findViewById(R.id.title);
-            listLayout = view.findViewById(R.id.listLayout);
+            listLayout = view.findViewById(R.id.ChatListLayout);
         }
     }
 }
