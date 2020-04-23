@@ -5,11 +5,9 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,12 +15,11 @@ import android.widget.Button;
 
 import com.example.hopr.R;
 import com.example.hopr.ui.adapters.ChatAdapter;
+import com.example.hopr.ui.contactsActivity;
 import com.example.hopr.ui.entities.Chat;
 import com.example.hopr.ui.repositories.ChatRepository;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.ExecutionException;
 
 public class TwoFragment extends Fragment{
 
@@ -49,7 +46,7 @@ public class TwoFragment extends Fragment{
         View view = inflater.inflate(R.layout.fragment_two, container, false);
 
         Button contacts = view.findViewById(R.id.contacts);
-        contacts.setOnClickListener(view1 -> startActivity(new Intent(getActivity(), com.example.hopr.ui.contacts.class)));
+        contacts.setOnClickListener(view1 -> startActivity(new Intent(getActivity(), contactsActivity.class)));
 
         getPermission();
         initializeRecyclerView(view);

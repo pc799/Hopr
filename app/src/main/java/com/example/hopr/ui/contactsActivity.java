@@ -30,7 +30,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
-public class contacts extends AppCompatActivity {
+public class contactsActivity extends AppCompatActivity {
 
     private static final String TAG = "contactsActivity";
     private RecyclerView userList;

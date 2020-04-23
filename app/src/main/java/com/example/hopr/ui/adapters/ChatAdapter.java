@@ -1,5 +1,7 @@
 package com.example.hopr.ui.adapters;
 
+import android.content.Intent;
+import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.hopr.R;
+import com.example.hopr.ui.chatActivity;
 import com.example.hopr.ui.entities.Chat;
 
 import java.util.ArrayList;
@@ -34,10 +37,15 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ChatListViewHo
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ChatAdapter.ChatListViewHolder ChatListViewHolder, int i) {
+    public void onBindViewHolder(@NonNull final ChatAdapter.ChatListViewHolder ChatListViewHolder, int i) {
         ChatListViewHolder.title.setText(String.valueOf(chats.get(i).getId()));
         ChatListViewHolder.listLayout.setOnClickListener(view -> {
-            //set chat key
+            //Call chat activity
+            Intent intent = new Intent(view.getContext(), chatActivity.class);
+            Bundle bundle = new Bundle();
+            bundle.putString("chatId", String.valueOf(chats.get(ChatListViewHolder.getAdapterPosition()).getId()));
+            intent.putExtras(bundle);
+            view.getContext().startActivity(intent);
         });
     }
 
@@ -46,10 +54,10 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ChatListViewHo
         return chats.size();
     }
 
-    public class ChatListViewHolder extends RecyclerView.ViewHolder {
-        public TextView title;
-        public LinearLayout listLayout;
-        public ChatListViewHolder(View view) {
+    class ChatListViewHolder extends RecyclerView.ViewHolder {
+        TextView title;
+        LinearLayout listLayout;
+        ChatListViewHolder(View view) {
             super(view);
             title = view.findViewById(R.id.title);
             listLayout = view.findViewById(R.id.ChatListLayout);
