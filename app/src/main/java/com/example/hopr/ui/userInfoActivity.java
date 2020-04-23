@@ -19,7 +19,7 @@ public class userInfoActivity extends AppCompatActivity {
         button.setOnClickListener(view -> {
             Toast.makeText(getApplicationContext(), "Information Submitted Successfully!",
                     Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(userInfoActivity.this, mainActivity.class);
+            Intent intent = new Intent(userInfoActivity.this, otpActivity.class);
             startActivity(intent);
             finish();
         });

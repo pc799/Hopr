@@ -16,7 +16,6 @@
     <string name="skip">Skip</string>
     <string name="next">Next</string>
     <string name="start">Got It</string>
-
     <string name="slide_1_title">Nearby / Broadcast</string>
     <string name="slide_1_desc">Turn on your Bluetooth antenna and chat privately with friends that are within 330 feet of you, or go to the Broadcast room and talk to any Hopr user close to you.</string>
     <string name="slide_2_title">Mesh Chat</string>
@@ -28,11 +27,14 @@
     <string name="phone_number">Phone Number</string>
     <string name="username_txt">Set a username so that offline friends know who you are.</string>
     <string name="username">Username</string>
+    <string name="submit">Submit</string>
+    <string name="request">Request</string>
+    <string name="please_enter">Please Enter!</string>
+    <string name="the_verification_code_sent_to_your_number">The verification code sent to your number.</string>
+    <string name="resend"><u>Resend Code</u></string>
 
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="submit">Submit</string>
-    <string name="request">Request</string>
 
 </resources>

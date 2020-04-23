@@ -17,6 +17,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity android:name=".ui.chatActivity"></activity>
+        <activity android:name=".ui.otpActivity" />
         <activity android:name=".ui.userInfoActivity" />
         <activity android:name=".ui.introSlider" />
         <activity android:name=".ui.authActivity" />
