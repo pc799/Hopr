@@ -88,7 +88,7 @@ public class introSlider extends AppCompatActivity {
     }
     private void launchHomeScreen() {
         prefManager.setFirstTimeLaunch(false);
-        startActivity(new Intent(introSlider.this, mainActivity.class));
+        startActivity(new Intent(introSlider.this, userInfoActivity.class));
         finish();
     }
     //  viewpager change listener
