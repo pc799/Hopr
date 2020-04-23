@@ -8,13 +8,16 @@ import androidx.lifecycle.LiveData;
 import com.example.hopr.ui.dao.ChatDao;
 import com.example.hopr.ui.databases.ChatDatabase;
 import com.example.hopr.ui.entities.Chat;
+import com.example.hopr.ui.models.Message;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public class ChatRepository {
     private ChatDao chatDao;
     private LiveData<List<Chat>> allChats;
+    //private LiveData<Chat> liveChat;
 
     public ChatRepository(Application application) {
         ChatDatabase chatDatabase = ChatDatabase.getInstance(application);
@@ -25,11 +28,14 @@ public class ChatRepository {
     //API to access database methods
     public void create(Chat chat) { new CreateAsyncTask(chatDao).execute(chat); }
     public void update(Chat chat) { new UpdateAsyncTask(chatDao).execute(chat); }
-    public Chat get(long userId) throws ExecutionException, InterruptedException {
-        return new GetAsyncTask(chatDao).execute(userId).get();
+    public Chat get(long chatId) throws ExecutionException, InterruptedException {
+        return new GetAsyncTask(chatDao).execute(chatId).get();
     }
     public LiveData<List<Chat>> display() {
         return allChats;
+    }
+    public LiveData<Chat> getLiveChat(long chatId) {
+        return chatDao.getLiveChat(chatId);
     }
 
     //Async Tasks
@@ -54,8 +60,8 @@ public class ChatRepository {
         }
 
         @Override
-        protected Chat doInBackground(Long... userIds) {
-            return chatDao.get(userIds[0]);
+        protected Chat doInBackground(Long... chatIds) {
+            return chatDao.get(chatIds[0]);
         }
     }
 

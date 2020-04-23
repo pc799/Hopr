@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.navigation:navigation-ui:2.3.0-alpha03@aar">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/e5dde1e57c00d8ca54305203b8e8fe76/navigation-ui-2.3.0-alpha03/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/e5dde1e57c00d8ca54305203b8e8fe76/navigation-ui-2.3.0-alpha03/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/b039b640f9e1601590e578c221483d08/navigation-ui-2.3.0-alpha03/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/b039b640f9e1601590e578c221483d08/navigation-ui-2.3.0-alpha03/res" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

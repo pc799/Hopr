@@ -11,7 +11,7 @@ import com.example.hopr.ui.converters.StringListConverter;
 import com.example.hopr.ui.dao.ChatDao;
 import com.example.hopr.ui.entities.Chat;
 
-@Database(entities = {Chat.class}, version = 1)
+@Database(entities = {Chat.class}, version = 3)
 @TypeConverters({StringListConverter.class})
 public abstract class ChatDatabase extends RoomDatabase {
 
