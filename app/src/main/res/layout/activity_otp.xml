@@ -15,7 +15,8 @@
         android:layout_height="@dimen/img_width_height"
         android:src="@drawable/ic_phone_vibration"
         android:padding="@dimen/activity_horizontal_margin"
-        android:layout_margin="@dimen/activity_horizontal_margin" />
+        android:layout_margin="@dimen/activity_horizontal_margin"
+        android:contentDescription="@string/mobile_icon"/>
     <TextView
         android:layout_width="wrap_content"
         android:paddingStart="@dimen/activity_horizontal_margin"
@@ -81,5 +82,6 @@
         android:padding="@dimen/activity_horizontal_margin"
         android:layout_margin="@dimen/activity_horizontal_margin"
         android:background="@color/colorYellow"
-        android:text="@string/submit" />
+        android:text="@string/submit"
+        android:enabled="false"/>
 </LinearLayout>
