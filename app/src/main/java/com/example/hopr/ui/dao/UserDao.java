@@ -4,6 +4,7 @@ import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import com.example.hopr.ui.entities.User;
 
@@ -22,4 +23,13 @@ public interface UserDao {
 
     @Query("SELECT id FROM user_table WHERE phone LIKE :phone")
     long getId(String phone);
+
+    @Query("SELECT UUID FROM user_table WHERE id LIKE :userId")
+    String getUUID(long userId);
+
+    @Update
+    void update(User user);
+
+    @Query("SELECT * FROM user_table WHERE phone LIKE :phone")
+    User getUser(String phone);
 }

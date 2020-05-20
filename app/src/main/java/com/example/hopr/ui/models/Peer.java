@@ -2,24 +2,20 @@ package com.example.hopr.ui.models;
 import com.google.gson.Gson;
 
 public class Peer {
-    private String  device_name;
     private String  uuid;
+    private String  device_name;
     private boolean isNearby;
-    private DeviceType deviceType;
+    private String username;
+    private String phone;
 
-    public enum DeviceType {
-        UNDEFINED,
-        ANDROID,
-        IPHONE
-    }
-
-
-    public Peer(String uuid, String device_name) {
+    public Peer(String uuid, String device_name, String username, String phone) {
         this.uuid = uuid;
         this.device_name = device_name;
+        this.username = username;
+        this.phone = phone;
     }
 
-
+    //Getters
     public String getDeviceName() {
         return device_name;
     }
@@ -28,22 +24,18 @@ public class Peer {
         return uuid;
     }
 
-    public DeviceType getDeviceType() {
-        return deviceType;
-    }
-
-    public void setDeviceType(DeviceType deviceType) {
-        this.deviceType = deviceType;
-    }
-
     public boolean isNearby() {
         return isNearby;
     }
 
+    public String getUsername() { return username; }
+
+    public String getPhone() { return phone; }
+
+    //Setters
     public void setNearby(boolean nearby) {
         isNearby = nearby;
     }
-
 
     public static Peer create(String json) {
         return new Gson().fromJson(json, Peer.class);

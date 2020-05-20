@@ -4,7 +4,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatEditText;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -33,6 +35,7 @@ import java.util.concurrent.TimeUnit;
 public class otpActivity extends AppCompatActivity {
     TextView tv;
     private String phone;
+    private String username;
     private AppCompatEditText code;
     private Button submit;
 
@@ -48,7 +51,7 @@ public class otpActivity extends AppCompatActivity {
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
             phone = extras.getString("PHONE");
-            Log.d("OTP", "onCreate: " + phone);
+            username = extras.getString("NAME");
         }
         code = findViewById(R.id.et_otp);
         tv = findViewById(R.id.resend);
@@ -109,10 +112,11 @@ public class otpActivity extends AppCompatActivity {
                             if(!dataSnapshot.exists()) {
                                 Map<String, Object> userMap = new HashMap<>();
                                 userMap.put("phone", user.getPhoneNumber());
-                                userMap.put("name", user.getPhoneNumber());
+                                userMap.put("name", username);
                                 userDB.updateChildren(userMap);
                             }
                             Toast.makeText(getApplicationContext(), "Verification  successful!", Toast.LENGTH_SHORT).show();
+                            addToSharedPref();
                             userIsLoggedIn();
                         }
 
@@ -126,10 +130,19 @@ public class otpActivity extends AppCompatActivity {
         });
     }
 
+    private void addToSharedPref() {
+        SharedPreferences sharedPref = getSharedPreferences("sharedPref", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPref.edit();
+        editor.putString("NAME", username);
+        editor.putString("PHONE", phone);
+        editor.apply();
+    }
+
     private void userIsLoggedIn() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if(user != null) {
-            startActivity(new Intent(getApplicationContext(), mainActivity.class));
+            Intent intent = new Intent(getApplicationContext(), mainActivity.class);
+            startActivity(intent);
             finish();
         }
     }

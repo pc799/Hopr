@@ -13,6 +13,8 @@ public class User {
 
     private String name;
 
+    private String UUID;
+
     //Constructor
     public User(String name, String phone) {
         this.phone = phone;
@@ -32,6 +34,8 @@ public class User {
         return name;
     }
 
+    public String getUUID() { return UUID; }
+
     //Setter
     public void setId(long id) {
         this.id = id;
@@ -42,4 +46,6 @@ public class User {
     }
 
     public void setPhone(String phone) { this.phone = phone; }
+
+    public void setUUID(String UUID) { this.UUID = UUID; }
 }

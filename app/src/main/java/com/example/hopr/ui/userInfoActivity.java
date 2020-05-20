@@ -16,6 +16,7 @@ import com.google.firebase.auth.FirebaseUser;
 
 public class userInfoActivity extends AppCompatActivity {
     Button button;
+    EditText phone, username;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -26,14 +27,15 @@ public class userInfoActivity extends AppCompatActivity {
         //If user is already verified
         userIsLoggedIn();
 
-        EditText phone = findViewById(R.id.phoneno);
-        EditText username = findViewById(R.id.username);
+        phone = findViewById(R.id.phoneno);
+        username = findViewById(R.id.username);
         button = findViewById(R.id.submitinfo);
         button.setOnClickListener(view -> {
             Toast.makeText(getApplicationContext(), "Information Submitted Successfully!",
                     Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(userInfoActivity.this, otpActivity.class);
             intent.putExtra("PHONE", "+91" + phone.getText().toString());
+            intent.putExtra("NAME", username.getText().toString());
             startActivity(intent);
             finish();
         });
@@ -42,7 +44,8 @@ public class userInfoActivity extends AppCompatActivity {
     private void userIsLoggedIn() {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if(user != null) {
-            startActivity(new Intent(getApplicationContext(), mainActivity.class));
+            Intent intent = new Intent(getApplicationContext(), mainActivity.class);
+            startActivity(intent);
             finish();
         }
     }

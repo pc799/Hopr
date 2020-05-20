@@ -1,39 +1,26 @@
 package com.example.hopr.ui;
-import android.Manifest;
+
+import android.bluetooth.BluetoothAdapter;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
-import android.os.Build;
 import android.os.Bundle;
-import com.google.android.material.tabs.TabLayout;
-import androidx.core.app.ActivityCompat;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentPagerAdapter;
-import androidx.viewpager.widget.ViewPager;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.view.Menu;
 import android.view.MenuItem;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.viewpager.widget.ViewPager;
 
-import com.bridgefy.sdk.client.Bridgefy;
-import com.bridgefy.sdk.client.BridgefyClient;
-import com.bridgefy.sdk.client.Device;
-import com.bridgefy.sdk.client.Message;
-import com.bridgefy.sdk.client.RegistrationListener;
-import com.bridgefy.sdk.client.MessageListener;
-import com.bridgefy.sdk.client.Session;
-import com.bridgefy.sdk.client.StateListener;
-import com.bridgefy.sdk.logging.Log;
-import com.example.hopr.ui.fragments.*;
 import com.example.hopr.R;
-import com.example.hopr.ui.models.Peer;
-import com.google.firebase.database.FirebaseDatabase;
+import com.example.hopr.ui.adapters.ViewPagerAdapter;
+import com.example.hopr.ui.fragments.OneFragment;
+import com.example.hopr.ui.fragments.ThreeFragment;
+import com.example.hopr.ui.fragments.TwoFragment;
+import com.google.android.material.tabs.TabLayout;
+
+import static com.bridgefy.sdk.client.BridgefyUtils.isThingsDevice;
+
 
 public class mainActivity extends AppCompatActivity implements TabLayout.OnTabSelectedListener {
     private String TAG = "mainActivity";
@@ -46,133 +33,24 @@ public class mainActivity extends AppCompatActivity implements TabLayout.OnTabSe
             R.drawable.bd_user
     };
 
-    //Bridgefy objects..
-    static final String PAYLOAD_DEVICE_NAME  = "device_name";
-    static final String PAYLOAD_DEVICE_TYPE  = "device_type";
-    static final String PAYLOAD_TEXT         = "text";
-    static final String INTENT_EXTRA_NAME = "peerName";
-    static final String INTENT_EXTRA_UUID = "peerUuid";
-    static final String INTENT_EXTRA_TYPE = "deviceType";
-    static final String INTENT_EXTRA_MSG  = "message";
-    static final String BROADCAST_CHAT    = "Broadcast";
-
-    private MessageListener messageListener = new MessageListener() {
-        @Override
-        public void onMessageReceived(Message message) {
-            // Do something with the received message
-
-            if (message.getContent().get(PAYLOAD_DEVICE_NAME) != null) {
-                Peer peer = new Peer(message.getSenderId(),
-                        (String) message.getContent().get(PAYLOAD_DEVICE_NAME));
-                peer.setNearby(true);
-                peer.setDeviceType(extractType(message));
-                //peersAdapter.addPeer(peer);
-                Log.d(TAG, "Peer introduced itself: " + peer.getDeviceName());
-
-                // any other direct message should be treated as such
-            } else {
-                String incomingMessage = (String) message.getContent().get("text");
-                Log.d(TAG, "Incoming private message: " + incomingMessage);
-                LocalBroadcastManager.getInstance(getBaseContext()).sendBroadcast(
-                        new Intent(message.getSenderId())
-                                .putExtra(INTENT_EXTRA_MSG, incomingMessage));
-            }
-        }
-
-        @Override
-        public void onBroadcastMessageReceived(Message message) {
-            // Public message sent to all nearby devices
-
-            // we should not expect to have connected previously to the device that originated
-            // the incoming broadcast message, so device information is included in this packet
-            String incomingMsg = (String) message.getContent().get(PAYLOAD_TEXT);
-            String deviceName  = (String) message.getContent().get(PAYLOAD_DEVICE_NAME);
-            Peer.DeviceType deviceType = extractType(message);
-
-            Log.d(TAG, "Incoming broadcast message: " + incomingMsg);
-            LocalBroadcastManager.getInstance(getBaseContext()).sendBroadcast(
-                    new Intent(BROADCAST_CHAT)
-                            .putExtra(INTENT_EXTRA_NAME, deviceName)
-                            .putExtra(INTENT_EXTRA_TYPE, deviceType)
-                            .putExtra(INTENT_EXTRA_MSG,  incomingMsg));
-        }
-    };
-
-    private Peer.DeviceType extractType(Message message) {
-        int eventOrdinal;
-        Object eventObj = message.getContent().get(PAYLOAD_DEVICE_TYPE);
-        if (eventObj instanceof Double) {
-            eventOrdinal = ((Double) eventObj).intValue();
-        } else {
-            eventOrdinal = (Integer) eventObj;
-        }
-        return Peer.DeviceType.values()[eventOrdinal];
-    }
-
-    private StateListener stateListener = new StateListener() {
-        @Override
-        public void onStartError(String message, int errorCode) {
-            Log.e(TAG, "onStartError: " + message);
-
-            if (errorCode == StateListener.INSUFFICIENT_PERMISSIONS) {
-                ActivityCompat.requestPermissions(mainActivity.this,
-                        new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, 0);
-            }
-        }
-
-        @Override
-        public void onDeviceConnected(Device device, Session session) {
-            // Do something with the found device
-            Log.i(TAG, "onDeviceConnected: " + device.getUserId());
-            // send our information to the Device
-            HashMap<String, Object> map = new HashMap<>();
-            map.put(PAYLOAD_DEVICE_NAME, Build.MANUFACTURER + " " + Build.MODEL);
-            map.put(PAYLOAD_DEVICE_TYPE, Peer.DeviceType.ANDROID.ordinal());
-            device.sendMessage(map);
-        }
-
-        @Override
-        public void onDeviceLost(Device device) {
-            // Let your implementation know that a device is no longer available
-            Log.w(TAG, "onDeviceLost: " + device.getUserId());
-            //peersAdapter.removePeer(device);
-        }
-    };
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        toolbar = (Toolbar) findViewById(R.id.toolbar);
+        toolbar = findViewById(R.id.toolbar);
         if (toolbar != null) {
             setSupportActionBar(toolbar);
         }
         getSupportActionBar().setDisplayHomeAsUpEnabled(false);
         getSupportActionBar().setTitle("Chat");
-        viewPager = (ViewPager) findViewById(R.id.viewpager);
+        viewPager = findViewById(R.id.viewpager);
         setupViewPager(viewPager);
-        tabLayout = (TabLayout) findViewById(R.id.tabs);
+        tabLayout = findViewById(R.id.tabs);
         tabLayout.setupWithViewPager(viewPager);
         tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);
         tabLayout.addOnTabSelectedListener(this);
         setupTabIcons();
-
-        //Bridgefy initialization
-        Bridgefy.initialize(getApplicationContext(), new RegistrationListener() {
-            @Override
-            public void onRegistrationSuccessful(BridgefyClient bridgefyClient) {
-                // Start Bridgefy
-                Bridgefy.start(messageListener, stateListener);
-            }
-
-            @Override
-            public void onRegistrationFailed(int errorCode, String message) {
-                // Something went wrong: handle error code
-                //Toast.makeText(getBaseContext(), getString(R.string.registration_error),
-                        //Toast.LENGTH_LONG).show();
-            }
-        });
     }
 
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -237,32 +115,4 @@ public class mainActivity extends AppCompatActivity implements TabLayout.OnTabSe
     public void onTabReselected(TabLayout.Tab tab) {
 
     }
-
 }
-
-    class ViewPagerAdapter extends FragmentPagerAdapter {
-        private final List<Fragment> mFragmentList = new ArrayList<>();
-        private final List<String> mFragmentTitleList = new ArrayList<>();
-
-        public ViewPagerAdapter(FragmentManager manager) {
-            super(manager);
-        }
-
-        @Override
-        public Fragment getItem(int position) {
-            return mFragmentList.get(position);
-        }
-
-        @Override
-        public int getCount() {
-            return mFragmentList.size();
-        }
-        public void addFragment(Fragment fragment, String title) {
-            mFragmentList.add(fragment);
-            mFragmentTitleList.add(title);
-        }
-        @Override
-        public CharSequence getPageTitle(int position) {
-            return null;
-        }
-    }

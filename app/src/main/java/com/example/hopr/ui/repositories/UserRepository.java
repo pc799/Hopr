@@ -38,7 +38,52 @@ public class UserRepository {
         return new GetIdAsyncTask(userDao).execute(phone).get();
     }
 
+    public User getUser(String phone) throws ExecutionException, InterruptedException {
+        return new GetUserAsyncTask(userDao).execute(phone).get();
+    }
+
+    public void update(User user) { new UpdateAsyncTask(userDao).execute(user); }
+
+    public String getUUID(long userId) throws ExecutionException, InterruptedException {
+        return new GetUUIDAsyncTask(userDao).execute(userId).get();
+    }
+
     //Async Tasks
+    private static class GetUUIDAsyncTask extends AsyncTask<Long, Void, String> {
+        private UserDao userDao;
+
+        private GetUUIDAsyncTask(UserDao userDao) {
+            this.userDao = userDao;
+        }
+
+        @Override
+        protected String doInBackground(Long... userIds) {
+            return userDao.getUUID(userIds[0]);
+        }
+    }
+
+    private static class UpdateAsyncTask extends AsyncTask<User, Void, Void> {
+        private UserDao userDao;
+
+        private UpdateAsyncTask(UserDao userDao) {
+            this.userDao = userDao;
+        }
+
+        @Override
+        protected Void doInBackground(User... users) {
+            userDao.update(users[0]);
+            return null;
+        }
+    }
+
+    private static class GetUserAsyncTask extends AsyncTask<String, Void, User> {
+        private UserDao userDao;
+
+        private GetUserAsyncTask(UserDao userDao) { this.userDao = userDao; }
+
+        protected  User doInBackground(String... phones) { return userDao.getUser(phones[0]); }
+    }
+
     private static class GetIdAsyncTask extends AsyncTask<String, Void, Long> {
         private UserDao userDao;
 

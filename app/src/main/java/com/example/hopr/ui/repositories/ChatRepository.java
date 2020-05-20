@@ -37,6 +37,9 @@ public class ChatRepository {
     public LiveData<Chat> getLiveChat(long chatId) {
         return chatDao.getLiveChat(chatId);
     }
+    public long getUserId(long chatId) throws ExecutionException, InterruptedException {
+        return new GetUserIdAsyncTask(chatDao).execute(chatId).get();
+    }
 
     //Async Tasks
     /*private static class DisplayAsyncTask extends AsyncTask<Void, Void, LiveData<List<Chat>>> {
@@ -51,6 +54,19 @@ public class ChatRepository {
             return chatDao.display();
         }
     }*/
+
+    private static class GetUserIdAsyncTask extends AsyncTask<Long, Void, Long> {
+        private ChatDao chatDao;
+
+        private GetUserIdAsyncTask(ChatDao chatDao) {
+            this.chatDao = chatDao;
+        }
+
+        @Override
+        protected Long doInBackground(Long... chatIds) {
+            return chatDao.getUserId(chatIds[0]);
+        }
+    }
 
     private static class GetAsyncTask extends AsyncTask<Long, Void, Chat> {
         private ChatDao chatDao;

@@ -85,13 +85,13 @@ public class contactsActivity extends AppCompatActivity {
                             name = childSnapshot.child("name").getValue().toString();
                         
                         User contact = new User(name, phone);
-                        if (name.equals(phone)) {
+                        //if (name.equals(phone)) {
                             for (User iterator : contactList) {
                                 if (iterator.getPhone().equals(contact.getPhone())) {
                                     contact.setName(iterator.getName());
                                 }
                             }
-                        }
+                        //}
 
                         try {
                             if(userRepository.find(phone) == 0) {

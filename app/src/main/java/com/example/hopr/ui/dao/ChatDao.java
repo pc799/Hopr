@@ -28,4 +28,7 @@ public interface ChatDao {
 
     @Query("SELECT * FROM chat_table WHERE Id = :chatId")
     LiveData<Chat> getLiveChat(Long chatId);
+
+    @Query("SELECT userId FROM chat_table WHERE Id = :chatId")
+    long getUserId(Long chatId);
 }
